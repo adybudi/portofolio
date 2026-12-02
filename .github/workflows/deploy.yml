@@ -40,25 +40,32 @@ jobs:
 
   deploy:
     name: Deploy
-    # script_stop is false on purpose: appleboy wraps every line and treats a
-    # false `[ ... ]` test inside `if` as fatal. We rely on `set -e` instead.
+    # The deploy is intentionally a single SSH session. Opening six separate
+    # sessions in a row can trigger CSF/LFD/Imunify360 rate limits on shared
+    # hosting, and a timeout on connection #1 makes the whole deploy fail.
     needs: test
     runs-on: ubuntu-latest
 
     steps:
-      - name: "Deploy 1/7 - Update code"
+      - name: "Deploy via single SSH session"
         uses: appleboy/ssh-action@v1.0.3
         env:
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          PUBLIC_PATH: ${{ secrets.PUBLIC_PATH }}
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT }}
+          timeout: 60s
+          command_timeout: 10m
           script_stop: false
-          envs: DEPLOY_PATH
+          envs: DEPLOY_PATH,PUBLIC_PATH
           script: |
             set -e
+            export GIT_TERMINAL_PROMPT=0
+
+            echo "==> [1/6] Update code"
             cd "$DEPLOY_PATH"
             test -d .git
             test -f public/build/manifest.json
@@ -68,20 +75,7 @@ jobs:
             git reset --hard origin/production
             echo "Now at: $(git rev-parse --short HEAD)"
 
-      - name: "Deploy 2/7 - Composer & package discovery"
-        uses: appleboy/ssh-action@v1.0.3
-        env:
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          port: ${{ secrets.SSH_PORT }}
-          script_stop: false
-          envs: DEPLOY_PATH
-          script: |
-            set -e
-            cd "$DEPLOY_PATH"
+            echo "==> [2/6] Composer & package discovery"
             # --no-scripts: shared hosting disables proc_open, which the default
             # post-autoload-dump script (`artisan package:discover`) needs.
             if command -v composer >/dev/null 2>&1; then
@@ -95,21 +89,7 @@ jobs:
               echo "WARN: package discovery failed (exit $?); continuing"
             fi
 
-      - name: "Deploy 3/7 - Sync build assets"
-        uses: appleboy/ssh-action@v1.0.3
-        env:
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          PUBLIC_PATH: ${{ secrets.PUBLIC_PATH }}
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          port: ${{ secrets.SSH_PORT }}
-          script_stop: false
-          envs: DEPLOY_PATH,PUBLIC_PATH
-          script: |
-            set -ex
-            cd "$DEPLOY_PATH"
+            echo "==> [3/6] Sync build assets"
             if [ -z "$PUBLIC_PATH" ]; then
               echo "ERROR: PUBLIC_PATH secret is empty."
               exit 1
@@ -124,65 +104,22 @@ jobs:
               echo "build copied"
             fi
 
-      - name: "Deploy 4/7 - Sync uploads"
-        uses: appleboy/ssh-action@v1.0.3
-        env:
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          PUBLIC_PATH: ${{ secrets.PUBLIC_PATH }}
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          port: ${{ secrets.SSH_PORT }}
-          script_stop: false
-          envs: DEPLOY_PATH,PUBLIC_PATH
-          script: |
-            set -ex
-            cd "$DEPLOY_PATH"
-            if [ -z "$PUBLIC_PATH" ]; then
-              echo "ERROR: PUBLIC_PATH secret is empty."
-              exit 1
-            fi
-            echo "uid=$(id -u) gid=$(id -g)"
+            echo "==> [4/6] Sync uploads"
             stat -c '%n uid=%u gid=%g mode=%a' "$PUBLIC_PATH" "$PUBLIC_PATH/uploads" 2>&1 || true
             if [ -L "$PUBLIC_PATH/uploads" ]; then
-              echo "public_html/uploads is a symlink; skipping upload copy."
-            else
+              echo "public_html/uploads is a symlink; skipping uploads copy."
+            elif [ -d public/uploads ]; then
               mkdir -p "$PUBLIC_PATH/uploads"
               cp -R public/uploads/. "$PUBLIC_PATH/uploads/"
               echo "uploads copied"
+            else
+              echo "public/uploads does not exist; skipping uploads copy."
             fi
 
-      - name: "Deploy 5/7 - Run migrations"
-        uses: appleboy/ssh-action@v1.0.3
-        env:
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          port: ${{ secrets.SSH_PORT }}
-          script_stop: false
-          envs: DEPLOY_PATH
-          script: |
-            set -e
-            cd "$DEPLOY_PATH"
+            echo "==> [5/6] Run migrations"
             php artisan migrate --force
 
-      - name: "Deploy 6/7 - Rebuild caches"
-        uses: appleboy/ssh-action@v1.0.3
-        env:
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          port: ${{ secrets.SSH_PORT }}
-          script_stop: false
-          envs: DEPLOY_PATH
-          script: |
-            set -e
-            cd "$DEPLOY_PATH"
+            echo "==> [6/6] Rebuild caches"
             php artisan optimize:clear || true
             php artisan config:cache
             php artisan route:cache

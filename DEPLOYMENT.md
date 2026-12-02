@@ -17,7 +17,7 @@ Trigger: push ke `production` (auto) atau `workflow_dispatch` (manual)
 Local (agent) → commit/push ke main → GitHub Actions
   → test (PHP 8.2, composer, php artisan test)
   → SSH ke server
-  → git fetch/reset origin/main
+  → git fetch/reset origin/production
   → composer install (jika tersedia)
   → php artisan migrate --force
   → config:cache / route:cache / view:cache
@@ -89,7 +89,7 @@ Repo → Settings → Secrets and variables → Actions → New repository secre
 | `SSH_HOST` | host/IP server |
 | `SSH_USER` | user SSH |
 | `SSH_KEY` | isi private key `portfolio_deploy` |
-| `SSH_PORT` | biasanya `22` |
+| `SSH_PORT` | `2223` untuk shared hosting Rumahweb ini (port `22` tidak terbuka) |
 | `DEPLOY_PATH` | `/home/adyn8949/portofolio` (root Laravel) |
 | `PUBLIC_PATH` | `/home/adyn8949/public_html` (web root cPanel) |
 | `SITE_URL` | `https://domain-portofolio.com` (tanpa slash di akhir) |
@@ -187,7 +187,18 @@ Untuk database:
 
 **Backup sebelum deploy pertama wajib:** database + `public/uploads` + `storage/app/public`.
 
-## 8. Catatan penting
+## 8. Troubleshooting SSH deploy
+
+Jika workflow berhenti di langkah SSH dengan error `dial tcp ***:***: i/o timeout`, berarti koneksi TCP ke server tidak pernah terbentuk. Ini bukan error perintah Git/PHP dan biasanya disebabkan firewall shared hosting (`CSF/LFD`/`Imunify360`) yang membatasi IP runner GitHub/Azure, atau `SSH_HOST`/`SSH_PORT` salah.
+
+Workflow sekarang memakai **satu sesi SSH** untuk seluruh deploy, dengan `timeout: 60s`, untuk mengurangi risiko kena rate-limit karena enam koneksi beruntun. Langkah diagnosis:
+
+1. Pastikan secret `SSH_HOST` dan `SSH_PORT` benar (`2223`).
+2. Jalankan workflow manual **SSH Smoke Test** untuk melihat apakah runner baru bisa terhubung.
+3. Jika smoke test tetap timeout, minta support hosting melakukan whitelist IP runner atau gunakan VPS relay dengan IP statis (tombol `proxy_host` pada `appleboy/ssh-action`), atau pindah ke pull-deploy lewat HTTPS/cron.
+4. Jangan melakukan port-scan manual berulang dari IP lokal; firewall hosting dapat memblokir seluruh IP tersebut.
+
+## 9. Catatan penting
 
 - `public/build` harus sudah di-build dan di-commit sebelum push. Workflow menolak deploy jika `public/build/manifest.json` tidak ada.
 - `public/uploads` dan `storage/` tidak boleh dihapus oleh proses deploy. Workflow ini memakai `git reset --hard` (tidak menghapus file untracked), tetapi file yang **tracked** bisa tertimpa. Pastikan upload user tidak masuk git.
