@@ -35,6 +35,11 @@ Route::get('/contact', [HomeController::class, 'contactPage'])->name('contact.in
 Route::get('/tools', [HomeController::class, 'tools'])->name('tools.index');
 Route::get('/tools/merge-pdf', [\App\Http\Controllers\Tools\ToolController::class, 'mergePdf'])->name('tools.merge-pdf');
 Route::get('/tools/compress-image', [\App\Http\Controllers\Tools\ToolController::class, 'compressImage'])->name('tools.compress-image');
+Route::get('/tools/scanner', [\App\Http\Controllers\Tools\ToolController::class, 'scanner'])->name('tools.scanner');
+Route::get('/tools/set-image-on-pdf', [\App\Http\Controllers\Tools\ToolController::class, 'setImageOnDocx'])->name('tools.set-image-on-pdf');
+Route::get('/tools/set-image-on-docx', fn () => redirect()->route('tools.set-image-on-pdf'))->name('tools.set-image-on-docx');
+Route::post('/tools/set-image-on-docx/render', \App\Http\Controllers\Tools\DocxPreviewController::class)->middleware('throttle:10,1')->name('tools.set-image-on-docx.render');
+Route::post('/tools/set-image-on-docx/repair', [\App\Http\Controllers\Tools\DocxPreviewController::class, 'repair'])->middleware('throttle:10,1')->name('tools.set-image-on-docx.repair');
 Route::get('/tools/{tool:slug}/launch', [HomeController::class, 'launchTool'])->middleware('throttle:30,1')->name('tools.launch');
 Route::get('/download-cv', [HomeController::class, 'downloadCv'])->middleware('throttle:15,1')->name('cv.download');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

@@ -28,7 +28,7 @@ class SecurityHeadersTest extends TestCase
         $this->assertTrue($response->headers->has('Content-Security-Policy'));
         $csp = $response->headers->get('Content-Security-Policy');
         $this->assertStringContainsString('https://challenges.cloudflare.com', $csp);
-        $this->assertStringContainsString("connect-src 'self' https://challenges.cloudflare.com", $csp);
+        $this->assertStringContainsString("connect-src 'self' blob: https://challenges.cloudflare.com", $csp);
         $this->assertStringContainsString("frame-ancestors 'self'", $csp);
         $this->assertStringContainsString("img-src 'self' data: blob:", $csp);
         $this->assertStringNotContainsString("img-src 'self' data: https: blob:", $csp);

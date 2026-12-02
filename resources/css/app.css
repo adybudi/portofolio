@@ -190,16 +190,31 @@ html[data-theme="dark"] .input-theme::placeholder, html.dark .input-theme::place
 }
 
 #merge-pdf-status[data-state="error"],
-#ci-status[data-state="error"] {
+#ci-status[data-state="error"],
+#sid-doc-status[data-state="error"],
+#sid-image-status[data-state="error"],
+#scanner-upload-status[data-state="error"],
+#scanner-status[data-state="error"],
+#scanner-export-status[data-state="error"] {
     color: #ef4444;
 }
 
 #merge-pdf-status[data-state="success"],
-#ci-status[data-state="success"] {
+#ci-status[data-state="success"],
+#sid-doc-status[data-state="success"],
+#sid-image-status[data-state="success"],
+#scanner-upload-status[data-state="success"],
+#scanner-status[data-state="success"],
+#scanner-export-status[data-state="success"] {
     color: #10b981;
 }
 
 #merge-pdf-status[data-state="warning"],
-#ci-status[data-state="warning"] {
+#ci-status[data-state="warning"],
+#sid-doc-status[data-state="warning"],
+#sid-image-status[data-state="warning"],
+#scanner-upload-status[data-state="warning"],
+#scanner-status[data-state="warning"],
+#scanner-export-status[data-state="warning"] {
     color: #f59e0b;
 }

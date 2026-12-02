@@ -20,8 +20,11 @@
         "vite": "^7.0.7"
     },
     "dependencies": {
+        "cropperjs": "^1.6.2",
+        "docx-preview": "^0.4.1",
         "jszip": "^3.10.2",
         "pdf-lib": "^1.17.1",
+        "pdfjs-dist": "^5.7.284",
         "three": "^0.185.1"
     }
 }

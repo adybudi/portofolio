@@ -1,10 +1,32 @@
 {
-  "_shared-BN89FLsa.js": {
-    "file": "assets/shared-BN89FLsa.js",
+  "_PDFButton-DH5Sl5fR.js": {
+    "file": "assets/PDFButton-DH5Sl5fR.js",
+    "name": "PDFButton",
+    "imports": [
+      "_shared-D9zy4MTT.js"
+    ]
+  },
+  "_jszip.min-Dkyh5_GE.js": {
+    "file": "assets/jszip.min-Dkyh5_GE.js",
+    "name": "jszip.min",
+    "imports": [
+      "_shared-D9zy4MTT.js"
+    ]
+  },
+  "_scanner-filters-tDiZJUke.js": {
+    "file": "assets/scanner-filters-tDiZJUke.js",
+    "name": "scanner-filters"
+  },
+  "_shared-D9zy4MTT.js": {
+    "file": "assets/shared-D9zy4MTT.js",
     "name": "shared"
   },
+  "node_modules/pdfjs-dist/build/pdf.worker.min.mjs": {
+    "file": "assets/pdf.worker.min-iDqQPrd3.mjs",
+    "src": "node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-DVFshE7A.css",
+    "file": "assets/app-0XKbeO_r.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -19,31 +41,64 @@
     "isEntry": true
   },
   "resources/js/tools/compress_image.js": {
-    "file": "assets/compress_image-D6su242e.js",
+    "file": "assets/compress_image-DbhXH4IX.js",
     "name": "compress_image",
     "src": "resources/js/tools/compress_image.js",
     "isDynamicEntry": true,
     "imports": [
-      "_shared-BN89FLsa.js"
+      "_jszip.min-Dkyh5_GE.js",
+      "_shared-D9zy4MTT.js"
     ]
   },
   "resources/js/tools/index.js": {
-    "file": "assets/index-Dugj1gK0.js",
+    "file": "assets/index-B_HZHfq_.js",
     "name": "index",
     "src": "resources/js/tools/index.js",
     "isEntry": true,
     "dynamicImports": [
       "resources/js/tools/merge_pdf.js",
-      "resources/js/tools/compress_image.js"
+      "resources/js/tools/compress_image.js",
+      "resources/js/tools/set_image_on_docx.js",
+      "resources/js/tools/scanner.js"
     ]
   },
   "resources/js/tools/merge_pdf.js": {
-    "file": "assets/merge_pdf-BtdqpSnP.js",
+    "file": "assets/merge_pdf-DpJnH5Zi.js",
     "name": "merge_pdf",
     "src": "resources/js/tools/merge_pdf.js",
     "isDynamicEntry": true,
     "imports": [
-      "_shared-BN89FLsa.js"
+      "_PDFButton-DH5Sl5fR.js",
+      "_shared-D9zy4MTT.js"
+    ]
+  },
+  "resources/js/tools/scanner.js": {
+    "file": "assets/scanner-CtDlk_yq.js",
+    "name": "scanner",
+    "src": "resources/js/tools/scanner.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_shared-D9zy4MTT.js",
+      "_scanner-filters-tDiZJUke.js",
+      "_PDFButton-DH5Sl5fR.js"
+    ]
+  },
+  "resources/js/tools/set_image_on_docx.js": {
+    "file": "assets/set_image_on_docx-t6dl-Sok.js",
+    "name": "set_image_on_docx",
+    "src": "resources/js/tools/set_image_on_docx.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jszip.min-Dkyh5_GE.js",
+      "_PDFButton-DH5Sl5fR.js",
+      "_shared-D9zy4MTT.js",
+      "_scanner-filters-tDiZJUke.js"
+    ],
+    "css": [
+      "assets/set_image_on_docx-D0aDPu-n.css"
+    ],
+    "assets": [
+      "assets/pdf.worker.min-iDqQPrd3.mjs"
     ]
   }
 }

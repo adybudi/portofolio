@@ -77,6 +77,8 @@ class SeoManagementTest extends TestCase
         $response->assertSee('<urlset', false);
         $response->assertSee(route('tools.merge-pdf'), false);
         $response->assertSee(route('tools.compress-image'), false);
+        $response->assertSee(route('tools.set-image-on-pdf'), false);
+        $response->assertSee(route('tools.scanner'), false);
         $response->assertSee('<lastmod>', false);
         $response->assertDontSee('/launch', false);
     }
@@ -132,6 +134,24 @@ class SeoManagementTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('"@type":"SoftwareApplication"', false);
+    }
+
+    public function test_set_image_on_docx_uses_specific_seo_metadata_and_schema(): void
+    {
+        $response = $this->get(route('tools.set-image-on-pdf'));
+
+        $response->assertOk();
+        $response->assertSee('"@type":"SoftwareApplication"', false);
+        $response->assertSee('name="keywords" content="set image on pdf, tempel gambar pdf', false);
+    }
+
+    public function test_scanner_uses_specific_seo_metadata_and_schema(): void
+    {
+        $response = $this->get(route('tools.scanner'));
+
+        $response->assertOk();
+        $response->assertSee('"@type":"SoftwareApplication"', false);
+        $response->assertSee('name="keywords" content="scanner online, scan dokumen', false);
     }
 
     public function test_admin_settings_page_renders_the_seo_section(): void

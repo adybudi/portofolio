@@ -28,7 +28,7 @@ class SecurityHeaders
                "font-src 'self' https://fonts.gstatic.com data:; " .
                "img-src 'self' data: blob:; " .
                "frame-src 'self' https://my.spline.design https://challenges.cloudflare.com; " .
-               "connect-src 'self' https://challenges.cloudflare.com; " .
+               "connect-src 'self' blob: https://challenges.cloudflare.com; " .
                "frame-ancestors 'self'; " .
                "object-src 'none'; " .
                "base-uri 'self'; " .
@@ -42,12 +42,12 @@ class SecurityHeaders
                 [
                     "script-src 'self'",
                     "img-src 'self' data: blob:",
-                    "connect-src 'self' https://challenges.cloudflare.com",
+                    "connect-src 'self' blob: https://challenges.cloudflare.com",
                 ],
                 [
                     "script-src 'self' https://www.googletagmanager.com",
                     "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
-                    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+                    "connect-src 'self' blob: https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
                 ],
                 $csp
             );
@@ -75,12 +75,12 @@ class SecurityHeaders
                         [
                             "script-src 'self'",
                             "style-src 'self'",
-                            "connect-src 'self' https://challenges.cloudflare.com",
+                            "connect-src 'self' blob: https://challenges.cloudflare.com",
                         ],
                         [
                             "script-src 'self' {$viteOrigin}",
                             "style-src 'self' {$viteOrigin}",
-                            "connect-src 'self' https://challenges.cloudflare.com {$viteOrigin} {$viteWsOrigin}",
+                            "connect-src 'self' blob: https://challenges.cloudflare.com {$viteOrigin} {$viteWsOrigin}",
                         ],
                         $csp
                     );

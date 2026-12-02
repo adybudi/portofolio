@@ -133,7 +133,7 @@ class Seo
             ],
         ];
 
-        if (request()->routeIs('tools.merge-pdf', 'tools.compress-image')) {
+        if (request()->routeIs('tools.merge-pdf', 'tools.compress-image', 'tools.set-image-on-pdf', 'tools.scanner')) {
             $graph[] = [
                 '@type' => 'SoftwareApplication',
                 'name' => (string) ($settings['site_name'] ?? 'Tool'),
