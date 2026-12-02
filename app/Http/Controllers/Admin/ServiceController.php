@@ -39,6 +39,10 @@ class ServiceController extends Controller
             'has_discount'   => 'nullable|boolean',
             'discount_price' => 'nullable|numeric|min:0',
             'image'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120|dimensions:min_width=10,min_height=10,max_width=6000,max_height=6000',
+            'meta_title'     => 'nullable|string|max:255',
+            'meta_description' => 'nullable|string|max:500',
+            'canonical_url'  => 'nullable|url|max:255',
+            'og_image'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072|dimensions:width=1200,height=630',
             'features'       => 'nullable|array',
             'features.*'     => 'nullable|string|max:255',
             'is_active'      => 'nullable|boolean',
@@ -52,6 +56,10 @@ class ServiceController extends Controller
             $imagePath = ImageUploadService::store($request->file('image'), 'services');
         }
 
+        $ogImagePath = $request->hasFile('og_image')
+            ? ImageUploadService::store($request->file('og_image'), 'seo')
+            : null;
+
         // Filter empty feature items
         $features = collect($validated['features'] ?? [])->filter()->values()->toArray();
 
@@ -63,6 +71,10 @@ class ServiceController extends Controller
             'has_discount'   => $request->has('has_discount'),
             'discount_price' => $validated['discount_price'] ?? null,
             'image'          => $imagePath,
+            'meta_title'     => $validated['meta_title'] ?? null,
+            'meta_description' => $validated['meta_description'] ?? null,
+            'og_image'       => $ogImagePath,
+            'canonical_url'  => $validated['canonical_url'] ?? null,
             'features'       => !empty($features) ? $features : null,
             'is_active'      => $request->has('is_active'),
             'order'          => $validated['order'] ?? 0,
@@ -91,6 +103,10 @@ class ServiceController extends Controller
             'has_discount'   => 'nullable|boolean',
             'discount_price' => 'nullable|numeric|min:0',
             'image'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120|dimensions:min_width=10,min_height=10,max_width=6000,max_height=6000',
+            'meta_title'     => 'nullable|string|max:255',
+            'meta_description' => 'nullable|string|max:500',
+            'canonical_url'  => 'nullable|url|max:255',
+            'og_image'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072|dimensions:width=1200,height=630',
             'features'       => 'nullable|array',
             'features.*'     => 'nullable|string|max:255',
             'is_active'      => 'nullable|boolean',
@@ -103,6 +119,12 @@ class ServiceController extends Controller
             $service->image
         );
 
+        $ogImagePath = ImageUploadService::update(
+            $request->file('og_image'),
+            'seo',
+            $service->og_image
+        );
+
         $features = collect($validated['features'] ?? [])->filter()->values()->toArray();
 
         $service->update([
@@ -112,6 +134,10 @@ class ServiceController extends Controller
             'has_discount'   => $request->has('has_discount'),
             'discount_price' => $validated['discount_price'] ?? null,
             'image'          => $imagePath,
+            'meta_title'     => $validated['meta_title'] ?? null,
+            'meta_description' => $validated['meta_description'] ?? null,
+            'og_image'       => $ogImagePath,
+            'canonical_url'  => $validated['canonical_url'] ?? null,
             'features'       => !empty($features) ? $features : null,
             'is_active'      => $request->has('is_active'),
             'order'          => $validated['order'] ?? 0,
@@ -126,8 +152,10 @@ class ServiceController extends Controller
     public function destroy(Service $service)
     {
         $oldImagePath = $service->image;
+        $oldOgImage = $service->og_image;
         $service->delete();
         ImageUploadService::delete($oldImagePath);
+        ImageUploadService::delete($oldOgImage);
 
         return redirect()->route('admin.services.index')->with('success', 'Jasa berhasil dihapus.');
     }

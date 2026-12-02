@@ -75,12 +75,17 @@
                                 </div>
                             @endif
 
-                            @if($item->project_url)
-                                <a href="{{ $item->project_url }}" target="_blank" rel="noopener" class="mt-auto pt-3 border-t border-slate-200 dark:border-slate-800 text-[10px] font-mono font-bold uppercase tracking-widest text-[#0096c7] hover:underline inline-flex items-center gap-1">
-                                    Buka Proyek
-                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            <div class="mt-auto pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-4">
+                                <a href="{{ route('portfolio.show', $item) }}" class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0096c7] hover:underline inline-flex items-center gap-1">
+                                    Lihat Studi Kasus
                                 </a>
-                            @endif
+                                @if($item->project_url)
+                                    <a href="{{ $item->project_url }}" target="_blank" rel="noopener" class="text-[10px] font-mono font-bold uppercase tracking-widest text-subtext hover:text-[#0096c7] hover:underline inline-flex items-center gap-1">
+                                        Buka Proyek
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                    </a>
+                                @endif
+                            </div>
                         </div>
                     </article>
                 @empty
@@ -95,7 +100,7 @@
                 <div class="border border-dashed border-[#0096c7]/40 p-8 max-w-xl mx-auto space-y-4">
                     <h3 class="font-extrabold text-heading text-sm uppercase tracking-wider">Punya proyek yang ingin dibangun?</h3>
                     <p class="text-subtext text-xs">Diskusikan kebutuhan aplikasi atau website Anda dengan saya.</p>
-                    <a href="{{ route('home') }}#contact" class="inline-block px-8 py-3 bg-[#0096c7] hover:bg-[#0077b6] text-white text-xs font-extrabold uppercase tracking-wider transition-all">
+                    <a href="{{ route('contact.index') }}" class="inline-block px-8 py-3 bg-[#0096c7] hover:bg-[#0077b6] text-white text-xs font-extrabold uppercase tracking-wider transition-all">
                         Diskusikan Proyek Anda →
                     </a>
                 </div>

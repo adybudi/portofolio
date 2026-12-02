@@ -40,7 +40,7 @@ class HomeController extends Controller
             'skills' => array_values(array_filter(array_map('trim', explode(',', Setting::get('skills', 'jQuery, JavaScript, React.js, CSS, HTML5, MySQL, Laravel, PHP'))))),
             'github_url' => Setting::get('github_url', 'https://github.com/adybudi'),
             'linkedin_url' => Setting::get('linkedin_url', 'https://www.linkedin.com/in/ady-budisantika-2a6814335/'),
-            'email' => Setting::get('email', 'ady.budisantika@gmail.com'),
+            'email' => Setting::get('email', 'madeady98@gmail.com'),
             'hero_avatar' => Setting::get('hero_avatar', 'uploads/profile.webp'),
             'hero_avatars' => $heroAvatars,
             'hero_hover_duration' => (int) Setting::get('hero_hover_duration', '2000'),
@@ -87,7 +87,7 @@ class HomeController extends Controller
             'site_name' => Setting::get('site_name', 'Ady Budisantika — Portofolio Proyek'),
             'github_url' => Setting::get('github_url', 'https://github.com/adybudi'),
             'linkedin_url' => Setting::get('linkedin_url', 'https://www.linkedin.com/in/ady-budisantika-2a6814335/'),
-            'email' => Setting::get('email', 'ady.budisantika@gmail.com'),
+            'email' => Setting::get('email', 'madeady98@gmail.com'),
             'hero_avatar' => Setting::get('hero_avatar', 'uploads/profile.webp'),
             'seo_keywords' => Setting::get('seo_keywords', 'Ady Budisantika, Software Developer, Laravel, PHP, JavaScript, React.js, MySQL, Bali'),
             'seo_meta_desc' => 'Kumpulan proyek aplikasi web, e-commerce, company profile, dan sistem informasi karya Ady Budisantika.',
@@ -109,7 +109,7 @@ class HomeController extends Controller
             'site_name'    => Setting::get('site_name', 'Ady Budisantika — Jasa & Layanan'),
             'github_url'   => Setting::get('github_url', 'https://github.com/adybudi'),
             'linkedin_url' => Setting::get('linkedin_url', 'https://www.linkedin.com/in/ady-budisantika-2a6814335/'),
-            'email'        => Setting::get('email', 'ady.budisantika@gmail.com'),
+            'email'        => Setting::get('email', 'madeady98@gmail.com'),
             'seo_keywords' => Setting::get('seo_keywords', 'Jasa Pembuatan Website, Jasa Laravel, Freelance Developer, Ady Budisantika'),
             'seo_meta_desc'=> Setting::get('seo_meta_desc', 'Katalog jasa & layanan profesional karya Ady Budisantika. Dari pengembangan aplikasi web hingga konsultasi sistem.'),
             'cv_file_path' => Setting::get('cv_file_path', ''),
@@ -129,7 +129,7 @@ class HomeController extends Controller
             'site_name' => Setting::get('site_name', 'Ady Budisantika — Katalog Produk Digital'),
             'github_url' => Setting::get('github_url', 'https://github.com/adybudi'),
             'linkedin_url' => Setting::get('linkedin_url', 'https://www.linkedin.com/in/ady-budisantika-2a6814335/'),
-            'email' => Setting::get('email', 'ady.budisantika@gmail.com'),
+            'email' => Setting::get('email', 'madeady98@gmail.com'),
             'seo_keywords' => Setting::get('seo_keywords', 'Katalog Produk, Source Code, E-Book, Ady Budisantika, Full Stack Engineer'),
             'seo_meta_desc' => Setting::get('seo_meta_desc', 'Katalog produk digital, source code, dan e-book karya Ady Budisantika.'),
             'cv_file_path' => Setting::get('cv_file_path', ''),
@@ -150,7 +150,7 @@ class HomeController extends Controller
             'site_name' => Setting::get('site_name', 'Ady Budisantika — Direktori Tools Hub'),
             'github_url' => Setting::get('github_url', 'https://github.com/adybudi'),
             'linkedin_url' => Setting::get('linkedin_url', 'https://www.linkedin.com/in/ady-budisantika-2a6814335/'),
-            'email' => Setting::get('email', 'ady.budisantika@gmail.com'),
+            'email' => Setting::get('email', 'madeady98@gmail.com'),
             'seo_keywords' => Setting::get('seo_keywords', 'Developer Tools, SQL Formatter, Regex Tester, Palette Generator, Ady Budisantika'),
             'seo_meta_desc' => Setting::get('seo_meta_desc', 'Kumpulan perkakas utilitas pengembang, generator, dan alat bantu mikro karya Ady Budisantika.'),
             'cv_file_path' => Setting::get('cv_file_path', ''),
@@ -160,6 +160,207 @@ class HomeController extends Controller
         $internalTools = config('tools.tools', []);
 
         return view('tools', compact('settings', 'tools', 'internalTools'));
+    }
+
+    public function portfolioDetail(Portfolio $portfolio)
+    {
+        abort_unless($portfolio->is_active, 404);
+
+        $description = $portfolio->meta_description
+            ?: \Illuminate\Support\Str::limit(strip_tags((string) $portfolio->description), 155);
+        $canonical = $portfolio->canonical_url ?: route('portfolio.show', $portfolio);
+
+        $settings = array_merge($this->publicBaseSettings(), [
+            'site_name' => $portfolio->meta_title ?: $portfolio->title,
+            'seo_title' => $portfolio->meta_title ?: $portfolio->title,
+            'seo_keywords' => $portfolio->tech_stack ?: Setting::get('seo_keywords', ''),
+            'seo_meta_desc' => $description,
+            'seo_og_image' => $portfolio->og_image,
+            'seo_og_image_alt' => $portfolio->title,
+            'canonical' => $canonical,
+            'og_type' => 'article',
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => 'Portofolio', 'url' => route('portfolio.index')],
+                ['name' => $portfolio->title, 'url' => $canonical],
+            ],
+            'schema_items' => [[
+                '@type' => 'CreativeWork',
+                '@id' => $canonical.'#project',
+                'name' => $portfolio->title,
+                'description' => $description,
+                'url' => $canonical,
+                'image' => uploaded_asset($portfolio->image_path),
+                'creator' => ['@id' => url('/').'#person'],
+                'keywords' => $portfolio->tech_stack,
+                'dateModified' => optional($portfolio->updated_at)->toIso8601String(),
+            ]],
+        ]);
+
+        return view('portfolio-detail', compact('portfolio', 'settings'));
+    }
+
+    public function productDetail(Product $product)
+    {
+        abort_unless($product->is_active, 404);
+
+        $title = $product->title ?: 'Produk Digital';
+        $description = $product->meta_description
+            ?: \Illuminate\Support\Str::limit(strip_tags((string) $product->description), 155);
+        $canonical = $product->canonical_url ?: route('products.show', $product);
+
+        $offers = null;
+        if ($product->price !== null) {
+            $offers = [
+                '@type' => 'Offer',
+                'price' => (string) $product->price,
+                'priceCurrency' => 'IDR',
+                'availability' => 'https://schema.org/InStock',
+                'url' => $product->link ?: $canonical,
+            ];
+        }
+
+        $productSchema = array_filter([
+            '@type' => 'Product',
+            '@id' => $canonical.'#product',
+            'name' => $title,
+            'description' => $description,
+            'url' => $canonical,
+            'image' => uploaded_asset($product->image_path),
+            'category' => $product->category,
+            'offers' => $offers,
+        ], fn ($value) => $value !== null && $value !== '');
+
+        $settings = array_merge($this->publicBaseSettings(), [
+            'site_name' => $product->meta_title ?: $title,
+            'seo_title' => $product->meta_title ?: $title,
+            'seo_keywords' => $product->category ?: Setting::get('seo_keywords', ''),
+            'seo_meta_desc' => $description,
+            'seo_og_image' => $product->og_image,
+            'seo_og_image_alt' => $title,
+            'canonical' => $canonical,
+            'og_type' => 'product',
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => 'Produk', 'url' => route('products.index')],
+                ['name' => $title, 'url' => $canonical],
+            ],
+            'schema_items' => [$productSchema],
+        ]);
+
+        return view('product-detail', compact('product', 'settings'));
+    }
+
+    public function serviceDetail(Service $service)
+    {
+        abort_unless($service->is_active, 404);
+
+        $description = $service->meta_description
+            ?: \Illuminate\Support\Str::limit(strip_tags((string) $service->description), 155);
+        $canonical = $service->canonical_url ?: route('services.show', $service);
+
+        $offers = null;
+        if ($service->price !== null) {
+            $offers = [
+                '@type' => 'Offer',
+                'price' => (string) ($service->has_discount && $service->discount_price ? $service->discount_price : $service->price),
+                'priceCurrency' => 'IDR',
+                'availability' => 'https://schema.org/InStock',
+                'url' => $canonical,
+            ];
+        }
+
+        $serviceSchema = array_filter([
+            '@type' => 'Service',
+            '@id' => $canonical.'#service',
+            'name' => $service->title,
+            'description' => $description,
+            'url' => $canonical,
+            'image' => uploaded_asset($service->image),
+            'provider' => ['@id' => url('/').'#organization'],
+            'offers' => $offers,
+        ], fn ($value) => $value !== null && $value !== '');
+
+        $settings = array_merge($this->publicBaseSettings(), [
+            'site_name' => $service->meta_title ?: $service->title,
+            'seo_title' => $service->meta_title ?: $service->title,
+            'seo_meta_desc' => $description,
+            'seo_og_image' => $service->og_image,
+            'seo_og_image_alt' => $service->title,
+            'canonical' => $canonical,
+            'og_type' => 'website',
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => 'Jasa & Layanan', 'url' => route('services.index')],
+                ['name' => $service->title, 'url' => $canonical],
+            ],
+            'schema_items' => [$serviceSchema],
+        ]);
+
+        return view('service-detail', compact('service', 'settings'));
+    }
+
+    public function about()
+    {
+        $settings = array_merge($this->publicBaseSettings(), [
+            'site_name' => 'Tentang Ady Budisantika',
+            'seo_title' => 'Tentang Ady Budisantika — Software Developer & System Architect',
+            'seo_meta_desc' => 'Profil, pengalaman kerja, dan keterampilan Ady Budisantika, software developer dan system architect di Bali.',
+            'seo_og_image' => Setting::get('seo_og_image_path'),
+            'canonical' => route('about'),
+            'og_type' => 'profile',
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => 'Tentang', 'url' => route('about')],
+            ],
+            'schema_items' => [[
+                '@type' => 'ProfilePage',
+                '@id' => route('about').'#profile',
+                'name' => 'Tentang Ady Budisantika',
+                'url' => route('about'),
+                'mainEntity' => ['@id' => url('/').'#person'],
+            ]],
+        ]);
+
+        $experiences = Experience::orderBy('order', 'asc')->get();
+        $skills = array_values(array_filter(array_map('trim', explode(',', Setting::get('skills', '')))));
+
+        return view('about', compact('settings', 'experiences', 'skills'));
+    }
+
+    public function contactPage()
+    {
+        $settings = array_merge($this->publicBaseSettings(), [
+            'site_name' => 'Kontak Ady Budisantika',
+            'seo_title' => 'Hubungi Ady Budisantika — Diskusi Proyek & Konsultasi',
+            'seo_meta_desc' => 'Hubungi Ady Budisantika untuk diskusi proyek freelance, pengembangan aplikasi web, atau konsultasi sistem.',
+            'seo_og_image' => Setting::get('seo_og_image_path'),
+            'canonical' => route('contact.index'),
+            'og_type' => 'website',
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => 'Kontak', 'url' => route('contact.index')],
+            ],
+            'schema_items' => [[
+                '@type' => 'ContactPage',
+                '@id' => route('contact.index').'#contact',
+                'name' => 'Kontak Ady Budisantika',
+                'url' => route('contact.index'),
+            ]],
+        ]);
+
+        return view('contact', compact('settings'));
+    }
+
+    private function publicBaseSettings(): array
+    {
+        return [
+            'github_url' => Setting::get('github_url', 'https://github.com/adybudi'),
+            'linkedin_url' => Setting::get('linkedin_url', 'https://www.linkedin.com/in/ady-budisantika-2a6814335/'),
+            'email' => Setting::get('email', 'madeady98@gmail.com'),
+            'hero_avatar' => Setting::get('hero_avatar', 'uploads/profile.webp'),
+            'cv_file_path' => Setting::get('cv_file_path', ''),
+        ];
     }
 
     /**
@@ -175,7 +376,8 @@ class HomeController extends Controller
             abort(400, 'URL tool tidak valid.');
         }
 
-        $tool->increment('clicks_count');
+        // Click counters should not change the sitemap "last updated" date.
+        Tool::withoutTimestamps(fn () => $tool->increment('clicks_count'));
         return redirect()->away($tool->url);
     }
 

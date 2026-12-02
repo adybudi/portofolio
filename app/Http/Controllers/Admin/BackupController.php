@@ -157,7 +157,9 @@ class BackupController extends Controller
                 $allowedSettingKeys = [
                     'site_name', 'hero_title', 'hero_subtitle', 'about_text',
                     'github_url', 'linkedin_url', 'email', 'spline_embed_url',
-                    'seo_keywords', 'seo_meta_desc', 'stat_years_experience',
+                    'seo_keywords', 'seo_meta_desc', 'seo_site_title_template', 'seo_robots_indexing',
+                    'seo_google_site_verification', 'seo_ga4_id', 'seo_og_image_path', 'seo_author_name',
+                    'seo_twitter_handle', 'seo_enable_schema_jsonld', 'stat_years_experience',
                     'stat_projects_completed', 'stat_satisfied_clients', 'editorial_quote',
                     'show_portfolio_section', 'show_products_section', 'show_services_section',
                     'show_experience_section', 'show_certifications_section',
@@ -205,6 +207,26 @@ class BackupController extends Controller
                             }
 
                             $settingValue = json_encode(array_values(array_unique($paths)));
+                        } elseif ($settingKey === 'seo_og_image_path') {
+                            $settingValue = $this->sanitizeFilePath($settingValue) ?? '';
+                        } elseif ($settingKey === 'seo_robots_indexing') {
+                            if (!in_array($settingValue, ['index, follow', 'noindex, follow', 'noindex, nofollow'], true)) {
+                                continue;
+                            }
+                        } elseif ($settingKey === 'seo_ga4_id') {
+                            if ($settingValue !== '' && !preg_match('/^G-[A-Z0-9]{4,20}$/', $settingValue)) {
+                                continue;
+                            }
+                        } elseif ($settingKey === 'seo_google_site_verification') {
+                            if ($settingValue !== '' && !preg_match('/^[A-Za-z0-9_\-]+$/', $settingValue)) {
+                                continue;
+                            }
+                        } elseif ($settingKey === 'seo_twitter_handle') {
+                            if ($settingValue !== '' && !preg_match('/^@?[A-Za-z0-9_]{1,15}$/', $settingValue)) {
+                                continue;
+                            }
+                        } elseif ($settingKey === 'seo_enable_schema_jsonld') {
+                            $settingValue = $settingValue === '1' ? '1' : '0';
                         } elseif ($settingKey === 'hero_hover_duration') {
                             $settingValue = (string) max(200, min(10000, (int) $settingValue));
                         } elseif (in_array($settingKey, ['github_url', 'linkedin_url'], true)) {
@@ -233,6 +255,10 @@ class BackupController extends Controller
                                 'project_url' => $this->sanitizeHttpUrl($p['project_url'] ?? null),
                                 'category' => $p['category'] ?? 'Web App',
                                 'tech_stack' => $p['tech_stack'] ?? null,
+                                'meta_title' => $p['meta_title'] ?? null,
+                                'meta_description' => $p['meta_description'] ?? null,
+                                'og_image' => $this->sanitizeFilePath($p['og_image'] ?? null),
+                                'canonical_url' => $this->sanitizeHttpUrl($p['canonical_url'] ?? null),
                                 'is_featured' => $p['is_featured'] ?? false,
                             ]);
                         }
@@ -259,6 +285,10 @@ class BackupController extends Controller
                             'category' => $prod['category'] ?? null,
                             'link' => $this->sanitizeHttpUrl($prod['link'] ?? null),
                             'image_path' => $this->sanitizeFilePath($prod['image_path'] ?? null),
+                            'meta_title' => $prod['meta_title'] ?? null,
+                            'meta_description' => $prod['meta_description'] ?? null,
+                            'og_image' => $this->sanitizeFilePath($prod['og_image'] ?? null),
+                            'canonical_url' => $this->sanitizeHttpUrl($prod['canonical_url'] ?? null),
                             'is_active' => $prod['is_active'] ?? true,
                             'order' => $prod['order'] ?? 0,
                         ]);
@@ -279,6 +309,10 @@ class BackupController extends Controller
                                 'has_discount' => $srv['has_discount'] ?? false,
                                 'discount_price' => $srv['discount_price'] ?? null,
                                 'image' => $this->sanitizeFilePath($srv['image'] ?? null),
+                                'meta_title' => $srv['meta_title'] ?? null,
+                                'meta_description' => $srv['meta_description'] ?? null,
+                                'og_image' => $this->sanitizeFilePath($srv['og_image'] ?? null),
+                                'canonical_url' => $this->sanitizeHttpUrl($srv['canonical_url'] ?? null),
                                 'features' => $srv['features'] ?? null,
                                 'is_active' => $srv['is_active'] ?? true,
                                 'order' => $srv['order'] ?? 0,

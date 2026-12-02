@@ -86,10 +86,10 @@
                         </div>
 
                         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold uppercase tracking-widest">
-                            <button type="button" @click="selectedProduct = {{ json_encode($itemData) }}; isModalOpen = true" class="text-heading hover:text-[#0096c7] flex items-center gap-1">
+                            <a href="{{ route('products.show', $item) }}" class="text-heading hover:text-[#0096c7] flex items-center gap-1">
                                 <svg class="w-3.5 h-3.5 text-[#0096c7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                                 <span>Detail</span>
-                            </button>
+                            </a>
                             @if($item->link)
                                 <a href="{{ $item->link }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-[#0096c7] hover:bg-[#0077b6] text-white text-[11px] font-extrabold uppercase tracking-wider transition-all flex items-center gap-1">
                                     <span>Beli Sekarang</span>

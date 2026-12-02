@@ -97,9 +97,14 @@
                                             <span class="text-xs text-subtext font-medium italic">Hubungi untuk harga</span>
                                         @endif
                                     </div>
-                                    <a href="{{ route('home') }}#contact" class="px-4 py-2 bg-[#0096c7] hover:bg-[#0077b6] text-white text-[11px] font-extrabold uppercase tracking-wider transition-all shrink-0">
-                                        Pesan Sekarang
-                                    </a>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <a href="{{ route('services.show', $service) }}" class="px-3 py-2 border border-slate-300 dark:border-slate-700 text-heading text-[10px] font-extrabold uppercase tracking-wider hover:border-[#0096c7] hover:text-[#0096c7] transition-all">
+                                            Detail
+                                        </a>
+                                        <a href="{{ route('contact.index') }}" class="px-4 py-2 bg-[#0096c7] hover:bg-[#0077b6] text-white text-[11px] font-extrabold uppercase tracking-wider transition-all">
+                                            Pesan
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -112,7 +117,7 @@
                     <div class="border border-dashed border-[#0096c7]/40 p-8 max-w-xl mx-auto space-y-4">
                         <h3 class="font-extrabold text-heading text-sm uppercase tracking-wider">Tidak menemukan yang Anda cari?</h3>
                         <p class="text-subtext text-xs">Hubungi saya langsung untuk mendiskusikan kebutuhan proyek kustom Anda.</p>
-                        <a href="{{ route('home') }}#contact" class="inline-block px-8 py-3 bg-[#0096c7] hover:bg-[#0077b6] text-white text-xs font-extrabold uppercase tracking-wider transition-all">
+                        <a href="{{ route('contact.index') }}" class="inline-block px-8 py-3 bg-[#0096c7] hover:bg-[#0077b6] text-white text-xs font-extrabold uppercase tracking-wider transition-all">
                             Diskusikan Proyek Anda →
                         </a>
                     </div>

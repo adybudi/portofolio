@@ -25,14 +25,20 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/products', [HomeController::class, 'products'])->name('products.index');
+Route::get('/products/{product:slug}', [HomeController::class, 'productDetail'])->name('products.show');
 Route::get('/portfolio', [HomeController::class, 'portfolio'])->name('portfolio.index');
+Route::get('/portfolio/{portfolio:slug}', [HomeController::class, 'portfolioDetail'])->name('portfolio.show');
+Route::get('/services', [HomeController::class, 'services'])->name('services.index');
+Route::get('/services/{service:slug}', [HomeController::class, 'serviceDetail'])->name('services.show');
+Route::get('/about', [HomeController::class, 'about'])->name('about');
+Route::get('/contact', [HomeController::class, 'contactPage'])->name('contact.index');
 Route::get('/tools', [HomeController::class, 'tools'])->name('tools.index');
 Route::get('/tools/merge-pdf', [\App\Http\Controllers\Tools\ToolController::class, 'mergePdf'])->name('tools.merge-pdf');
 Route::get('/tools/compress-image', [\App\Http\Controllers\Tools\ToolController::class, 'compressImage'])->name('tools.compress-image');
 Route::get('/tools/{tool:slug}/launch', [HomeController::class, 'launchTool'])->middleware('throttle:30,1')->name('tools.launch');
 Route::get('/download-cv', [HomeController::class, 'downloadCv'])->middleware('throttle:15,1')->name('cv.download');
-Route::get('/services', [HomeController::class, 'services'])->name('services.index');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('/robots.txt', \App\Http\Controllers\RobotsController::class)->name('robots');
 Route::post('/contact/send', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.send');
 
 /*

@@ -84,6 +84,8 @@
                     @error('description') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                 </div>
 
+                @include('admin.partials.seo-fields', ['item' => $portfolio])
+
                 <!-- Actions -->
                 <div class="pt-4 flex justify-end gap-3">
                     <a href="{{ route('admin.portfolios.index') }}" class="px-6 py-2.5 text-xs uppercase font-extrabold tracking-wider text-subtext hover:text-heading">Batal</a>

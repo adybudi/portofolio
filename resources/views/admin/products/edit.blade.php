@@ -76,6 +76,8 @@
                     </div>
                 </div>
 
+                @include('admin.partials.seo-fields', ['item' => $product])
+
                 <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-4">
                     <button type="submit" class="px-8 py-3 bg-[#0096c7] hover:bg-[#0077b6] text-white text-xs uppercase font-extrabold tracking-wider transition-all shadow-md">
                         Simpan Perubahan

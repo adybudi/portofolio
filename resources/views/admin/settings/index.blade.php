@@ -367,6 +367,96 @@
                     </div>
                 </div>
 
+                <!-- Section 8: SEO, Meta Tag & Webmaster Tools -->
+                <div class="space-y-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xs font-extrabold uppercase tracking-widest text-[#0096c7] border-b border-slate-200 dark:border-slate-800 pb-2 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-[#0096c7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
+                        <span>8. SEO, Meta Tag &amp; Webmaster Tools</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase tracking-widest text-subtext mb-2">Template Judul Halaman</label>
+                            <input type="text" name="seo_site_title_template" value="{{ old('seo_site_title_template', $settings['seo_site_title_template']) }}" placeholder="%title% — Ady Budisantika" class="input input-theme w-full rounded-none text-xs">
+                            <span class="text-[10px] text-subtext mt-1 block font-mono">Gunakan <code>%title%</code> sebagai placeholder judul halaman.</span>
+                            @error('seo_site_title_template') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase tracking-widest text-subtext mb-2">Nama Author</label>
+                            <input type="text" name="seo_author_name" value="{{ old('seo_author_name', $settings['seo_author_name']) }}" class="input input-theme w-full rounded-none text-xs">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-extrabold uppercase tracking-widest text-subtext mb-2">Meta Deskripsi Global (maks 500)</label>
+                        <textarea name="seo_meta_desc" rows="3" class="textarea textarea-bordered input-theme w-full rounded-none text-xs leading-relaxed">{{ old('seo_meta_desc', $settings['seo_meta_desc']) }}</textarea>
+                        @error('seo_meta_desc') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-extrabold uppercase tracking-widest text-subtext mb-2">Meta Keywords (dipisah koma)</label>
+                        <input type="text" name="seo_keywords" value="{{ old('seo_keywords', $settings['seo_keywords']) }}" class="input input-theme w-full rounded-none text-xs">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase tracking-widest text-subtext mb-2">Direktif Robots</label>
+                            <select name="seo_robots_indexing" class="select select-bordered input-theme w-full rounded-none text-xs">
+                                @foreach(['index, follow', 'noindex, follow', 'noindex, nofollow'] as $directive)
+                                    <option value="{{ $directive }}" {{ old('seo_robots_indexing', $settings['seo_robots_indexing']) === $directive ? 'selected' : '' }}>{{ $directive }}</option>
+                                @endforeach
+                            </select>
+                            @error('seo_robots_indexing') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase tracking-widest text-subtext mb-2">Google Site Verification</label>
+                            <input type="text" name="seo_google_site_verification" value="{{ old('seo_google_site_verification', $settings['seo_google_site_verification']) }}" placeholder="token dari Search Console" class="input input-theme w-full rounded-none text-xs font-mono">
+                            @error('seo_google_site_verification') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase tracking-widest text-subtext mb-2">GA4 Measurement ID</label>
+                            <input type="text" name="seo_ga4_id" value="{{ old('seo_ga4_id', $settings['seo_ga4_id']) }}" placeholder="G-XXXXXXXXXX" class="input input-theme w-full rounded-none text-xs font-mono">
+                            @error('seo_ga4_id') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase tracking-widest text-subtext mb-2">Twitter / X Handle</label>
+                            <input type="text" name="seo_twitter_handle" value="{{ old('seo_twitter_handle', $settings['seo_twitter_handle']) }}" placeholder="@username" class="input input-theme w-full rounded-none text-xs font-mono">
+                            @error('seo_twitter_handle') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div class="p-4 border border-[#0096c7]/30 bg-[#0096c7]/5 space-y-3">
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-[#0096c7] flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M4 6h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1z"/></svg>
+                                <span>Banner Open Graph (wajib 1200×630 px, maks 3MB)</span>
+                            </span>
+                            <input type="file" name="seo_og_image" accept="image/jpeg,image/png,image/webp" class="file-input file-input-bordered w-full input-theme rounded-none text-xs">
+                            @error('seo_og_image') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
+                            @if(!empty($settings['seo_og_image_path']))
+                                <div class="flex items-center gap-3">
+                                    <img src="{{ uploaded_asset($settings['seo_og_image_path']) }}" alt="OG Banner" class="h-16 w-28 object-cover border border-slate-300 dark:border-slate-700">
+                                    <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Banner terpasang</span>
+                                </div>
+                            @else
+                                <span class="text-[10px] text-subtext font-mono">Belum ada banner OG. Fallback: foto profil hero.</span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <label class="p-4 border border-[#0096c7]/30 bg-[#0096c7]/5 flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" name="seo_enable_schema_jsonld" value="1" {{ $settings['seo_enable_schema_jsonld'] ? 'checked' : '' }} class="checkbox checkbox-primary">
+                        <div>
+                            <span class="text-xs font-extrabold text-heading uppercase block">Aktifkan Structured Data (Schema.org JSON-LD)</span>
+                            <span class="text-[11px] text-subtext">Membantu Google memahami organisasi, halaman, dan tool yang tersedia.</span>
+                        </div>
+                    </label>
+                </div>
+
                 <!-- Submit Button -->
                 <div class="pt-6 flex justify-end">
                     <button type="submit" class="px-8 py-3 bg-[#0096c7] hover:bg-[#0077b6] text-white text-xs uppercase font-extrabold tracking-wider transition-all shadow-md">

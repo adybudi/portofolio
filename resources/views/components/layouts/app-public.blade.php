@@ -1,3 +1,4 @@
+@php($seo = \App\Support\Seo::head($settings ?? []))
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="dark" class="dark scroll-smooth">
 <head>
@@ -5,24 +6,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $settings['site_name'] ?? 'Ady Budisantika — Portofolio & Direktori Tools' }}</title>
-    <meta name="description" content="{{ $settings['seo_meta_desc'] ?? 'Portofolio Ady Budisantika, Software Developer di Bali. Berpengalaman membangun aplikasi web yang efisien dan skalabel.' }}">
-    <meta name="keywords" content="{{ $settings['seo_keywords'] ?? 'Ady Budisantika, Software Developer, Laravel, PHP, JavaScript, React.js, MySQL, Bali' }}">
-    <meta name="author" content="Ady Budisantika">
+    <title>{{ $seo['title'] }}</title>
+    <meta name="description" content="{{ $seo['description'] }}">
+    @if($seo['keywords'] !== '')
+        <meta name="keywords" content="{{ $seo['keywords'] }}">
+    @endif
+    <meta name="author" content="{{ $seo['author'] }}">
+    <link rel="canonical" href="{{ $seo['canonical'] }}">
+    <meta name="robots" content="{{ $seo['robots'] }}">
+
+    @if($seo['verification'] !== '')
+        <meta name="google-site-verification" content="{{ $seo['verification'] }}">
+    @endif
 
     <!-- Open Graph / Facebook / WhatsApp Meta Tags -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="{{ $settings['site_name'] ?? 'Ady Budisantika — Portofolio & Tools Hub' }}">
-    <meta property="og:description" content="{{ $settings['seo_meta_desc'] ?? 'Portofolio Ady Budisantika, Software Developer di Bali.' }}">
-    <meta property="og:image" content="{{ uploaded_asset($settings['hero_avatar'] ?? 'uploads/profile.webp') }}">
+    <meta property="og:type" content="{{ $seo['og_type'] }}">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="{{ $seo['brand'] }}">
+    <meta property="og:url" content="{{ $seo['canonical'] }}">
+    <meta property="og:title" content="{{ $seo['title'] }}">
+    <meta property="og:description" content="{{ $seo['description'] }}">
+    <meta property="og:image" content="{{ $seo['og_image'] }}">
+    <meta property="og:image:width" content="{{ $seo['og_image_width'] }}">
+    <meta property="og:image:height" content="{{ $seo['og_image_height'] }}">
+    <meta property="og:image:alt" content="{{ $seo['og_image_alt'] }}">
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="{{ url()->current() }}">
-    <meta name="twitter:title" content="{{ $settings['site_name'] ?? 'Ady Budisantika' }}">
-    <meta name="twitter:description" content="{{ $settings['seo_meta_desc'] ?? 'Portofolio Ady Budisantika, Software Developer di Bali.' }}">
-    <meta name="twitter:image" content="{{ uploaded_asset($settings['hero_avatar'] ?? 'uploads/profile.webp') }}">
+    @if($seo['twitter'] !== '')
+        <meta name="twitter:site" content="{{ $seo['twitter'] }}">
+    @endif
+    <meta name="twitter:url" content="{{ $seo['canonical'] }}">
+    <meta name="twitter:title" content="{{ $seo['title'] }}">
+    <meta name="twitter:description" content="{{ $seo['description'] }}">
+    <meta name="twitter:image" content="{{ $seo['og_image'] }}">
+
+    @if($seo['ga4'] !== '')
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ $seo['ga4'] }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', @json($seo['ga4']));
+        </script>
+    @endif
+
+    @if($seo['schema'])
+        <script type="application/ld+json">{!! \App\Support\Seo::jsonEncode($seo['schema']) !!}</script>
+    @endif
 
     <!-- Prevent Theme Flash (Default: Dark Theme) -->
     <script>
@@ -96,6 +127,7 @@
                 <div class="flex items-center gap-6">
                     <nav class="hidden lg:flex items-center gap-6 text-xs uppercase tracking-widest font-bold text-subtext">
                         <a href="{{ route('home') }}" class="hover:text-[#0096c7] transition-colors {{ request()->routeIs('home') ? 'text-[#0096c7]' : '' }}">Beranda</a>
+                        <a href="{{ route('about') }}" class="hover:text-[#0096c7] transition-colors {{ request()->routeIs('about') ? 'text-[#0096c7]' : '' }}">Tentang</a>
                         <a href="{{ route('services.index') }}" class="hover:text-[#0096c7] transition-colors flex items-center gap-1 {{ request()->routeIs('services.index') ? 'text-[#0096c7]' : '' }}">
                             <span>Jasa</span>
                         </a>
@@ -106,7 +138,7 @@
                         <a href="{{ route('tools.index') }}" class="hover:text-[#0096c7] transition-colors flex items-center gap-1 {{ request()->routeIs('tools.index') ? 'text-[#0096c7]' : '' }}">
                             <span>Tools Hub</span>
                         </a>
-                        <a href="{{ route('home') }}#contact" class="hover:text-[#0096c7] transition-colors">Kontak</a>
+                        <a href="{{ route('contact.index') }}" class="hover:text-[#0096c7] transition-colors {{ request()->routeIs('contact.index') ? 'text-[#0096c7]' : '' }}">Kontak</a>
                     </nav>
 
                     @if(!empty($settings['cv_file_path']) && file_exists(public_path($settings['cv_file_path'])))
@@ -145,11 +177,12 @@
             <!-- Mobile Menu Dropdown Drawer -->
             <div x-show="mobileMenuOpen" x-cloak id="mobile-menu" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2" class="lg:hidden pt-4 pb-2 border-t border-slate-200 dark:border-slate-800 mt-4 space-y-3 text-xs uppercase tracking-widest font-bold">
                 <a @click="mobileMenuOpen = false" href="{{ route('home') }}" class="block py-2 text-heading hover:text-[#0096c7]">Beranda</a>
+                <a @click="mobileMenuOpen = false" href="{{ route('about') }}" class="block py-2 text-heading hover:text-[#0096c7]">Tentang</a>
                 <a @click="mobileMenuOpen = false" href="{{ route('services.index') }}" class="block py-2 text-[#0096c7]">Jasa & Layanan</a>
                 <a @click="mobileMenuOpen = false" href="{{ route('portfolio.index') }}" class="block py-2 text-heading hover:text-[#0096c7]">Portofolio</a>
                 <a @click="mobileMenuOpen = false" href="{{ route('products.index') }}" class="block py-2 text-[#0096c7]">Produk Jualan</a>
                 <a @click="mobileMenuOpen = false" href="{{ route('tools.index') }}" class="block py-2 text-[#0096c7]">Tools Hub (Gratis)</a>
-                <a @click="mobileMenuOpen = false" href="{{ route('home') }}#contact" class="block py-2 text-heading hover:text-[#0096c7]">Kontak</a>
+                <a @click="mobileMenuOpen = false" href="{{ route('contact.index') }}" class="block py-2 text-heading hover:text-[#0096c7]">Kontak</a>
                 
                 @if(!empty($settings['cv_file_path']) && file_exists(public_path($settings['cv_file_path'])))
                     <div class="pt-2">

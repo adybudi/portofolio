@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Setting;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -32,6 +33,33 @@ class SecurityHeaders
                "object-src 'none'; " .
                "base-uri 'self'; " .
                "form-action 'self';";
+
+        // Only widen the CSP for Google Analytics when a valid GA4 ID is configured.
+        $ga4 = trim((string) Setting::get('seo_ga4_id', ''));
+
+        if (preg_match('/^G-[A-Z0-9]{4,20}$/', $ga4)) {
+            $csp = str_replace(
+                [
+                    "script-src 'self'",
+                    "img-src 'self' data: blob:",
+                    "connect-src 'self' https://challenges.cloudflare.com",
+                ],
+                [
+                    "script-src 'self' https://www.googletagmanager.com",
+                    "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
+                    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+                ],
+                $csp
+            );
+        }
+
+        // Keep private areas out of search indexes even when the crawler ignores robots.txt.
+        if ($request->is(
+            'admin*', 'login', 'register', 'forgot-password', 'reset-password*',
+            'password/*', 'confirm-password', 'email/*', 'download-cv', 'profile*'
+        )) {
+            $response->headers->set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+        }
 
         // Allow Vite dev server assets (separate origin) while running `npm run dev`
         if (! app()->environment('production')) {

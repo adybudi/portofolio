@@ -33,7 +33,7 @@ class ToolController extends Controller
             'site_name' => $title,
             'github_url' => Setting::get('github_url', 'https://github.com/adybudi'),
             'linkedin_url' => Setting::get('linkedin_url', 'https://www.linkedin.com/in/ady-budisantika-2a6814335/'),
-            'email' => Setting::get('email', 'ady.budisantika@gmail.com'),
+            'email' => Setting::get('email', 'madeady98@gmail.com'),
             'hero_avatar' => Setting::get('hero_avatar', 'uploads/profile.webp'),
             'seo_keywords' => 'merge pdf, compress image, kompres gambar, tools online, Ady Budisantika',
             'seo_meta_desc' => $description,

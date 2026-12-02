@@ -56,7 +56,7 @@ class CheckMaintenanceMode
                 'message' => Setting::get('maintenance_message', 'Kami sedang melakukan pembaruan sistem untuk memberikan pengalaman yang lebih baik. Silakan kembali lagi beberapa saat lagi.'),
                 'until' => Setting::get('maintenance_until', ''),
                 'site_name' => Setting::get('site_name', 'Ady Budisantika — Portofolio & Direktori Tools'),
-                'email' => Setting::get('email', 'ady.budisantika@gmail.com'),
+                'email' => Setting::get('email', 'madeady98@gmail.com'),
                 'github_url' => Setting::get('github_url', 'https://github.com/adybudi'),
                 'linkedin_url' => Setting::get('linkedin_url', 'https://www.linkedin.com/in/ady-budisantika-2a6814335/'),
             ], 503)->header('Retry-After', '300');

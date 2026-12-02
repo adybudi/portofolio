@@ -250,7 +250,7 @@
                                                 <span class="text-xs text-subtext font-medium">Hubungi untuk harga</span>
                                             @endif
                                         </div>
-                                        <a href="{{ route('home') }}#contact" class="px-3 py-1.5 bg-[#0096c7] hover:bg-[#0077b6] text-white text-[10px] font-bold uppercase tracking-wider transition-all shrink-0">
+                                        <a href="{{ route('contact.index') }}" class="px-3 py-1.5 bg-[#0096c7] hover:bg-[#0077b6] text-white text-[10px] font-bold uppercase tracking-wider transition-all shrink-0">
                                             Hubungi
                                         </a>
                                     </div>

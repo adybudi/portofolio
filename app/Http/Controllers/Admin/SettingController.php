@@ -8,6 +8,7 @@ use App\Rules\SafeHttpUrl;
 use App\Services\ImageUploadService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Str;
 
@@ -36,13 +37,21 @@ class SettingController extends Controller
             'skills' => Setting::get('skills', 'jQuery, JavaScript, React.js, CSS, HTML5, MySQL, Laravel, PHP'),
             'github_url' => Setting::get('github_url', 'https://github.com/adybudi'),
             'linkedin_url' => Setting::get('linkedin_url', 'https://www.linkedin.com/in/ady-budisantika-2a6814335/'),
-            'email' => Setting::get('email', 'ady.budisantika@gmail.com'),
+            'email' => Setting::get('email', 'madeady98@gmail.com'),
             'hero_avatar' => Setting::get('hero_avatar', 'uploads/profile.webp'),
             'hero_avatars' => $heroAvatars,
             'hero_hover_duration' => Setting::get('hero_hover_duration', '2000'),
             'spline_embed_url' => Setting::get('spline_embed_url', ''),
             'seo_keywords' => Setting::get('seo_keywords', 'Ady Budisantika, Software Developer, Laravel, PHP, JavaScript, React.js, MySQL, Bali'),
             'seo_meta_desc' => Setting::get('seo_meta_desc', 'Portofolio Ady Budisantika, Software Developer di Bali.'),
+            'seo_site_title_template' => Setting::get('seo_site_title_template', '%title%'),
+            'seo_robots_indexing' => Setting::get('seo_robots_indexing', 'index, follow'),
+            'seo_google_site_verification' => Setting::get('seo_google_site_verification', ''),
+            'seo_ga4_id' => Setting::get('seo_ga4_id', ''),
+            'seo_og_image_path' => Setting::get('seo_og_image_path', ''),
+            'seo_author_name' => Setting::get('seo_author_name', 'Ady Budisantika'),
+            'seo_twitter_handle' => Setting::get('seo_twitter_handle', ''),
+            'seo_enable_schema_jsonld' => Setting::get('seo_enable_schema_jsonld', '1') === '1',
             'cv_file_path' => Setting::get('cv_file_path', ''),
             'cv_download_count' => (int) Setting::get('cv_download_count', '0'),
             'enable_public_registration' => Setting::get('enable_public_registration', '0') === '1',
@@ -159,6 +168,14 @@ class SettingController extends Controller
             'spline_embed_url' => ['nullable', 'string', 'max:500', new SafeHttpUrl('spline.design', true)],
             'seo_keywords' => 'nullable|string|max:500',
             'seo_meta_desc' => 'nullable|string|max:500',
+            'seo_site_title_template' => 'nullable|string|max:150',
+            'seo_robots_indexing' => ['nullable', Rule::in(['index, follow', 'noindex, follow', 'noindex, nofollow'])],
+            'seo_google_site_verification' => ['nullable', 'string', 'max:150', 'regex:/^[A-Za-z0-9_\-]+$/'],
+            'seo_ga4_id' => ['nullable', 'string', 'max:50', 'regex:/^G-[A-Z0-9]{4,20}$/'],
+            'seo_twitter_handle' => ['nullable', 'string', 'max:50', 'regex:/^@?[A-Za-z0-9_]{1,15}$/'],
+            'seo_author_name' => 'nullable|string|max:100',
+            'seo_enable_schema_jsonld' => 'nullable|boolean',
+            'seo_og_image' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:3072|dimensions:width=1200,height=630',
             'stat_years_experience' => 'nullable|string|max:50',
             'stat_projects_completed' => 'nullable|string|max:50',
             'stat_satisfied_clients' => 'nullable|string|max:50',
@@ -212,11 +229,24 @@ class SettingController extends Controller
             Setting::set('cv_file_path', $path);
         }
 
-        foreach (['site_name', 'hero_title', 'hero_subtitle', 'about_text', 'skills', 'github_url', 'linkedin_url', 'email', 'spline_embed_url', 'seo_keywords', 'seo_meta_desc', 'stat_years_experience', 'stat_projects_completed', 'stat_satisfied_clients', 'editorial_quote', 'maintenance_title', 'maintenance_message', 'maintenance_until'] as $key) {
+        foreach (['site_name', 'hero_title', 'hero_subtitle', 'about_text', 'skills', 'github_url', 'linkedin_url', 'email', 'spline_embed_url', 'seo_keywords', 'seo_meta_desc', 'seo_site_title_template', 'seo_robots_indexing', 'seo_google_site_verification', 'seo_ga4_id', 'seo_twitter_handle', 'seo_author_name', 'stat_years_experience', 'stat_projects_completed', 'stat_satisfied_clients', 'editorial_quote', 'maintenance_title', 'maintenance_message', 'maintenance_until'] as $key) {
             if (isset($validated[$key])) {
                 Setting::set($key, $validated[$key]);
             }
         }
+
+        if ($request->hasFile('seo_og_image')) {
+            $oldOgImage = Setting::get('seo_og_image_path');
+            $ogPath = ImageUploadService::store($request->file('seo_og_image'), 'seo');
+
+            if ($oldOgImage && $oldOgImage !== $ogPath) {
+                ImageUploadService::delete($oldOgImage);
+            }
+
+            Setting::set('seo_og_image_path', $ogPath);
+        }
+
+        Setting::set('seo_enable_schema_jsonld', $request->has('seo_enable_schema_jsonld') ? '1' : '0');
 
         Setting::set('enable_public_registration', $request->has('enable_public_registration') ? '1' : '0');
         Setting::set('maintenance_mode_enabled', $request->has('maintenance_mode_enabled') ? '1' : '0');
