@@ -16,10 +16,21 @@
                     Kumpulan perkakas utilitas pengembang, generator, dan alat bantu mikro yang dirancang untuk mempercepat alur kerja coding dan desain antarmuka.
                 </p>
 
-                <!-- Search Input -->
-                <div class="pt-4 max-w-md">
-                    <div class="relative w-full">
-                        <input x-model="search" type="text" placeholder="Cari tool berdasarkan nama atau kata kunci..." class="w-full px-4 py-3 bg-white dark:bg-[#131924] border border-slate-300 dark:border-slate-800 text-heading text-xs uppercase tracking-wider focus:outline-none focus:border-[#0096c7] transition-all">
+                <!-- Search + Category Filter -->
+                <div class="pt-4 max-w-2xl">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative min-w-0 flex-1">
+                            <input x-model="search" type="text" placeholder="Cari tool berdasarkan nama atau kata kunci..." class="w-full px-4 py-3 bg-white dark:bg-[#131924] border border-slate-300 dark:border-slate-800 text-heading text-xs uppercase tracking-wider focus:outline-none focus:border-[#0096c7] transition-all">
+                        </div>
+                        <div class="sm:w-56 shrink-0">
+                            <label for="tool-category-filter" class="sr-only">Filter kategori</label>
+                            <select id="tool-category-filter" x-model="selectedCategory" class="w-full px-4 py-3 bg-white dark:bg-[#131924] border border-slate-300 dark:border-slate-800 text-heading text-xs uppercase tracking-wider focus:outline-none focus:border-[#0096c7] transition-all">
+                                <option value="All">Semua Kategori</option>
+                                @foreach($toolCategories ?? [] as $category)
+                                    <option value="{{ $category }}">{{ $category }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -37,7 +48,8 @@
                 @foreach($internalTools ?? [] as $tool)
                     <div class="editorial-card editorial-card-hover rounded-none p-6 flex flex-col justify-between space-y-6"
                          data-search="{{ strtolower($tool['name'] . ' ' . $tool['description'] . ' ' . $tool['category']) }}"
-                         x-show="search === '' || $el.dataset.search.includes(search.toLowerCase())">
+                         data-category="{{ $tool['category'] }}"
+                         x-show="(search === '' || $el.dataset.search.includes(search.toLowerCase())) && (selectedCategory === 'All' || selectedCategory === $el.dataset.category)">
                         <div class="space-y-4">
                             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                                 <div class="w-10 h-10 bg-[#0096c7]/10 border border-[#0096c7]/30 flex items-center justify-center font-bold text-sm text-[#0096c7]">
@@ -70,7 +82,8 @@
 
                 @foreach($tools as $index => $tool)
                     <div class="editorial-card editorial-card-hover rounded-none p-6 flex flex-col justify-between space-y-6"
-                         x-show="search === '' || '{{ strtolower($tool->name . ' ' . $tool->description . ' ' . $tool->category) }}'.includes(search.toLowerCase())">
+                         data-category="{{ $tool->category }}"
+                         x-show="(search === '' || '{{ strtolower($tool->name . ' ' . $tool->description . ' ' . $tool->category) }}'.includes(search.toLowerCase())) && (selectedCategory === 'All' || selectedCategory === $el.dataset.category)">
                         
                         <div class="space-y-4">
                             <!-- Icon & Category & Clicks -->

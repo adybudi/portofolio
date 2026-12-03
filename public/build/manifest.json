@@ -1,16 +1,34 @@
 {
-  "_PDFButton-DH5Sl5fR.js": {
-    "file": "assets/PDFButton-DH5Sl5fR.js",
+  "_PDFButton-DfjQFUVd.js": {
+    "file": "assets/PDFButton-DfjQFUVd.js",
     "name": "PDFButton",
     "imports": [
       "_shared-D9zy4MTT.js"
     ]
+  },
+  "_cropper-BrtfNjal.js": {
+    "file": "assets/cropper-BrtfNjal.js",
+    "name": "cropper",
+    "css": [
+      "assets/cropper-D0aDPu-n.css"
+    ]
+  },
+  "_cropper-D0aDPu-n.css": {
+    "file": "assets/cropper-D0aDPu-n.css",
+    "src": "_cropper-D0aDPu-n.css"
   },
   "_jszip.min-Dkyh5_GE.js": {
     "file": "assets/jszip.min-Dkyh5_GE.js",
     "name": "jszip.min",
     "imports": [
       "_shared-D9zy4MTT.js"
+    ]
+  },
+  "_pdf.worker.min-CiDRUKQg.js": {
+    "file": "assets/pdf.worker.min-CiDRUKQg.js",
+    "name": "pdf.worker.min",
+    "assets": [
+      "assets/pdf.worker.min-iDqQPrd3.mjs"
     ]
   },
   "_scanner-filters-tDiZJUke.js": {
@@ -21,12 +39,18 @@
     "file": "assets/shared-D9zy4MTT.js",
     "name": "shared"
   },
+  "node_modules/heic-to/dist/heic-to.js": {
+    "file": "assets/heic-to-P6UGuNau.js",
+    "name": "heic-to",
+    "src": "node_modules/heic-to/dist/heic-to.js",
+    "isDynamicEntry": true
+  },
   "node_modules/pdfjs-dist/build/pdf.worker.min.mjs": {
     "file": "assets/pdf.worker.min-iDqQPrd3.mjs",
     "src": "node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
   },
   "resources/css/app.css": {
-    "file": "assets/app-0XKbeO_r.css",
+    "file": "assets/app-CbxVaasx.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -50,55 +74,158 @@
       "_shared-D9zy4MTT.js"
     ]
   },
+  "resources/js/tools/exif_cleaner.js": {
+    "file": "assets/exif_cleaner-DSEhV39D.js",
+    "name": "exif_cleaner",
+    "src": "resources/js/tools/exif_cleaner.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jszip.min-Dkyh5_GE.js",
+      "_shared-D9zy4MTT.js"
+    ]
+  },
+  "resources/js/tools/heic_to_jpg.js": {
+    "file": "assets/heic_to_jpg-CX5ZTGJt.js",
+    "name": "heic_to_jpg",
+    "src": "resources/js/tools/heic_to_jpg.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/tools/index.js",
+      "_jszip.min-Dkyh5_GE.js",
+      "_shared-D9zy4MTT.js"
+    ],
+    "dynamicImports": [
+      "node_modules/heic-to/dist/heic-to.js"
+    ]
+  },
+  "resources/js/tools/image_converter.js": {
+    "file": "assets/image_converter-CqzWCwFJ.js",
+    "name": "image_converter",
+    "src": "resources/js/tools/image_converter.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jszip.min-Dkyh5_GE.js",
+      "_shared-D9zy4MTT.js"
+    ]
+  },
+  "resources/js/tools/image_to_pdf.js": {
+    "file": "assets/image_to_pdf-BF7NtZb4.js",
+    "name": "image_to_pdf",
+    "src": "resources/js/tools/image_to_pdf.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_PDFButton-DfjQFUVd.js",
+      "_shared-D9zy4MTT.js"
+    ]
+  },
   "resources/js/tools/index.js": {
-    "file": "assets/index-B_HZHfq_.js",
+    "file": "assets/index-BT_SVNNY.js",
     "name": "index",
     "src": "resources/js/tools/index.js",
     "isEntry": true,
     "dynamicImports": [
       "resources/js/tools/merge_pdf.js",
+      "resources/js/tools/image_converter.js",
+      "resources/js/tools/exif_cleaner.js",
+      "resources/js/tools/pdf_watermark.js",
+      "resources/js/tools/heic_to_jpg.js",
+      "resources/js/tools/pdf_split_organize.js",
+      "resources/js/tools/pdf_to_jpg.js",
+      "resources/js/tools/image_to_pdf.js",
       "resources/js/tools/compress_image.js",
       "resources/js/tools/set_image_on_docx.js",
-      "resources/js/tools/scanner.js"
+      "resources/js/tools/scanner.js",
+      "resources/js/tools/pas_foto.js",
+      "resources/js/tools/qr_code.js"
     ]
   },
   "resources/js/tools/merge_pdf.js": {
-    "file": "assets/merge_pdf-DpJnH5Zi.js",
+    "file": "assets/merge_pdf-IzHYfKRQ.js",
     "name": "merge_pdf",
     "src": "resources/js/tools/merge_pdf.js",
     "isDynamicEntry": true,
     "imports": [
-      "_PDFButton-DH5Sl5fR.js",
+      "_PDFButton-DfjQFUVd.js",
+      "_shared-D9zy4MTT.js"
+    ]
+  },
+  "resources/js/tools/pas_foto.js": {
+    "file": "assets/pas_foto-7sW7RXGP.js",
+    "name": "pas_foto",
+    "src": "resources/js/tools/pas_foto.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_cropper-BrtfNjal.js",
+      "_PDFButton-DfjQFUVd.js",
+      "_shared-D9zy4MTT.js"
+    ]
+  },
+  "resources/js/tools/pdf_split_organize.js": {
+    "file": "assets/pdf_split_organize-B-RoyyDL.js",
+    "name": "pdf_split_organize",
+    "src": "resources/js/tools/pdf_split_organize.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jszip.min-Dkyh5_GE.js",
+      "_PDFButton-DfjQFUVd.js",
+      "_pdf.worker.min-CiDRUKQg.js",
+      "_shared-D9zy4MTT.js"
+    ]
+  },
+  "resources/js/tools/pdf_to_jpg.js": {
+    "file": "assets/pdf_to_jpg-DE5fbo-9.js",
+    "name": "pdf_to_jpg",
+    "src": "resources/js/tools/pdf_to_jpg.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jszip.min-Dkyh5_GE.js",
+      "_pdf.worker.min-CiDRUKQg.js",
+      "_shared-D9zy4MTT.js"
+    ]
+  },
+  "resources/js/tools/pdf_watermark.js": {
+    "file": "assets/pdf_watermark-DZQe2n-z.js",
+    "name": "pdf_watermark",
+    "src": "resources/js/tools/pdf_watermark.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_PDFButton-DfjQFUVd.js",
+      "_pdf.worker.min-CiDRUKQg.js",
+      "_shared-D9zy4MTT.js"
+    ]
+  },
+  "resources/js/tools/qr_code.js": {
+    "file": "assets/qr_code-D12PR1V0.js",
+    "name": "qr_code",
+    "src": "resources/js/tools/qr_code.js",
+    "isDynamicEntry": true,
+    "imports": [
       "_shared-D9zy4MTT.js"
     ]
   },
   "resources/js/tools/scanner.js": {
-    "file": "assets/scanner-CtDlk_yq.js",
+    "file": "assets/scanner-COTGZd2w.js",
     "name": "scanner",
     "src": "resources/js/tools/scanner.js",
     "isDynamicEntry": true,
     "imports": [
       "_shared-D9zy4MTT.js",
       "_scanner-filters-tDiZJUke.js",
-      "_PDFButton-DH5Sl5fR.js"
+      "_PDFButton-DfjQFUVd.js"
     ]
   },
   "resources/js/tools/set_image_on_docx.js": {
-    "file": "assets/set_image_on_docx-t6dl-Sok.js",
+    "file": "assets/set_image_on_docx-BDXdsKoj.js",
     "name": "set_image_on_docx",
     "src": "resources/js/tools/set_image_on_docx.js",
     "isDynamicEntry": true,
     "imports": [
+      "_cropper-BrtfNjal.js",
       "_jszip.min-Dkyh5_GE.js",
-      "_PDFButton-DH5Sl5fR.js",
+      "_PDFButton-DfjQFUVd.js",
+      "_pdf.worker.min-CiDRUKQg.js",
       "_shared-D9zy4MTT.js",
       "_scanner-filters-tDiZJUke.js"
-    ],
-    "css": [
-      "assets/set_image_on_docx-D0aDPu-n.css"
-    ],
-    "assets": [
-      "assets/pdf.worker.min-iDqQPrd3.mjs"
     ]
   }
 }

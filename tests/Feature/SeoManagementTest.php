@@ -78,7 +78,16 @@ class SeoManagementTest extends TestCase
         $response->assertSee(route('tools.merge-pdf'), false);
         $response->assertSee(route('tools.compress-image'), false);
         $response->assertSee(route('tools.set-image-on-pdf'), false);
+        $response->assertSee(route('tools.pdf-split-organize'), false);
+        $response->assertSee(route('tools.pdf-to-jpg'), false);
+        $response->assertSee(route('tools.image-to-pdf'), false);
+        $response->assertSee(route('tools.exif-cleaner'), false);
+        $response->assertSee(route('tools.heic-to-jpg'), false);
+        $response->assertSee(route('tools.pdf-watermark'), false);
+        $response->assertSee(route('tools.image-converter'), false);
         $response->assertSee(route('tools.scanner'), false);
+        $response->assertSee(route('tools.pas-foto'), false);
+        $response->assertSee(route('tools.qr-code'), false);
         $response->assertSee('<lastmod>', false);
         $response->assertDontSee('/launch', false);
     }
@@ -136,6 +145,42 @@ class SeoManagementTest extends TestCase
         $response->assertSee('"@type":"SoftwareApplication"', false);
     }
 
+    public function test_image_converter_uses_specific_seo_metadata_and_schema(): void
+    {
+        $response = $this->get(route('tools.image-converter'));
+
+        $response->assertOk();
+        $response->assertSee('"@type":"SoftwareApplication"', false);
+        $response->assertSee('name="keywords" content="image converter, konversi gambar', false);
+    }
+
+    public function test_pdf_watermark_uses_specific_seo_metadata_and_schema(): void
+    {
+        $response = $this->get(route('tools.pdf-watermark'));
+
+        $response->assertOk();
+        $response->assertSee('"@type":"SoftwareApplication"', false);
+        $response->assertSee('name="keywords" content="pdf page numbers, nomor halaman pdf', false);
+    }
+
+    public function test_heic_to_jpg_uses_specific_seo_metadata_and_schema(): void
+    {
+        $response = $this->get(route('tools.heic-to-jpg'));
+
+        $response->assertOk();
+        $response->assertSee('"@type":"SoftwareApplication"', false);
+        $response->assertSee('name="keywords" content="heic to jpg, convert heic', false);
+    }
+
+    public function test_pdf_split_organize_uses_specific_seo_metadata_and_schema(): void
+    {
+        $response = $this->get(route('tools.pdf-split-organize'));
+
+        $response->assertOk();
+        $response->assertSee('"@type":"SoftwareApplication"', false);
+        $response->assertSee('name="keywords" content="split pdf, pisah pdf', false);
+    }
+
     public function test_set_image_on_docx_uses_specific_seo_metadata_and_schema(): void
     {
         $response = $this->get(route('tools.set-image-on-pdf'));
@@ -152,6 +197,51 @@ class SeoManagementTest extends TestCase
         $response->assertOk();
         $response->assertSee('"@type":"SoftwareApplication"', false);
         $response->assertSee('name="keywords" content="scanner online, scan dokumen', false);
+    }
+
+    public function test_pas_foto_uses_specific_seo_metadata_and_schema(): void
+    {
+        $response = $this->get(route('tools.pas-foto'));
+
+        $response->assertOk();
+        $response->assertSee('"@type":"SoftwareApplication"', false);
+        $response->assertSee('name="keywords" content="pas foto online, buat pas foto 3x4', false);
+    }
+
+    public function test_qr_code_uses_specific_seo_metadata_and_schema(): void
+    {
+        $response = $this->get(route('tools.qr-code'));
+
+        $response->assertOk();
+        $response->assertSee('"@type":"SoftwareApplication"', false);
+        $response->assertSee('name="keywords" content="qr code generator, buat qr code', false);
+    }
+
+    public function test_pdf_to_jpg_uses_specific_seo_metadata_and_schema(): void
+    {
+        $response = $this->get(route('tools.pdf-to-jpg'));
+
+        $response->assertOk();
+        $response->assertSee('"@type":"SoftwareApplication"', false);
+        $response->assertSee('name="keywords" content="pdf to jpg, pdf ke jpg', false);
+    }
+
+    public function test_image_to_pdf_uses_specific_seo_metadata_and_schema(): void
+    {
+        $response = $this->get(route('tools.image-to-pdf'));
+
+        $response->assertOk();
+        $response->assertSee('"@type":"SoftwareApplication"', false);
+        $response->assertSee('name="keywords" content="image to pdf, jpg to pdf', false);
+    }
+
+    public function test_exif_cleaner_uses_specific_seo_metadata_and_schema(): void
+    {
+        $response = $this->get(route('tools.exif-cleaner'));
+
+        $response->assertOk();
+        $response->assertSee('"@type":"SoftwareApplication"', false);
+        $response->assertSee('name="keywords" content="exif cleaner, hapus metadata foto', false);
     }
 
     public function test_admin_settings_page_renders_the_seo_section(): void

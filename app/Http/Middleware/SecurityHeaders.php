@@ -23,12 +23,12 @@ class SecurityHeaders
 
         // Content-Security-Policy (CSP) configured to support Alpine.js, Spline 3D, Google Fonts, Cloudflare Turnstile, and local assets
         $csp = "default-src 'self'; " .
-               "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com; " .
+               "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://challenges.cloudflare.com; " .
                "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " .
                "font-src 'self' https://fonts.gstatic.com data:; " .
                "img-src 'self' data: blob:; " .
                "frame-src 'self' https://my.spline.design https://challenges.cloudflare.com; " .
-               "connect-src 'self' blob: https://challenges.cloudflare.com; " .
+               "connect-src 'self' blob: https://challenges.cloudflare.com; worker-src 'self' blob:; " .
                "frame-ancestors 'self'; " .
                "object-src 'none'; " .
                "base-uri 'self'; " .
@@ -76,11 +76,13 @@ class SecurityHeaders
                             "script-src 'self'",
                             "style-src 'self'",
                             "connect-src 'self' blob: https://challenges.cloudflare.com",
+                            "worker-src 'self' blob:",
                         ],
                         [
                             "script-src 'self' {$viteOrigin}",
                             "style-src 'self' {$viteOrigin}",
                             "connect-src 'self' blob: https://challenges.cloudflare.com {$viteOrigin} {$viteWsOrigin}",
+                            "worker-src 'self' blob:",
                         ],
                         $csp
                     );

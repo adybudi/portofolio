@@ -133,7 +133,7 @@ class Seo
             ],
         ];
 
-        if (request()->routeIs('tools.merge-pdf', 'tools.compress-image', 'tools.set-image-on-pdf', 'tools.scanner')) {
+        if (request()->routeIs('tools.merge-pdf', 'tools.pdf-split-organize', 'tools.pdf-watermark', 'tools.image-converter', 'tools.exif-cleaner', 'tools.pdf-to-jpg', 'tools.image-to-pdf', 'tools.heic-to-jpg', 'tools.compress-image', 'tools.set-image-on-pdf', 'tools.scanner', 'tools.pas-foto', 'tools.qr-code')) {
             $graph[] = [
                 '@type' => 'SoftwareApplication',
                 'name' => (string) ($settings['site_name'] ?? 'Tool'),

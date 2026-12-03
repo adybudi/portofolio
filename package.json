@@ -22,9 +22,13 @@
     "dependencies": {
         "cropperjs": "^1.6.2",
         "docx-preview": "^0.4.1",
+        "exifr": "^7.1.3",
+        "heic-to": "^1.6.7",
+        "jsqr": "^1.4.0",
         "jszip": "^3.10.2",
         "pdf-lib": "^1.17.1",
         "pdfjs-dist": "^5.7.284",
+        "qrcode": "^1.5.4",
         "three": "^0.185.1"
     }
 }

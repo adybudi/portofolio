@@ -31,6 +31,8 @@ class SecurityHeadersTest extends TestCase
         $this->assertStringContainsString("connect-src 'self' blob: https://challenges.cloudflare.com", $csp);
         $this->assertStringContainsString("frame-ancestors 'self'", $csp);
         $this->assertStringContainsString("img-src 'self' data: blob:", $csp);
+        $this->assertStringContainsString("worker-src 'self' blob:", $csp);
+        $this->assertStringContainsString("'wasm-unsafe-eval'", $csp);
         $this->assertStringNotContainsString("img-src 'self' data: https: blob:", $csp);
         $this->assertStringNotContainsString("connect-src 'self' https:;", $csp);
     }

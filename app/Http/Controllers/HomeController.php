@@ -158,8 +158,15 @@ class HomeController extends Controller
 
         $tools = Tool::where('is_active', true)->latest()->get();
         $internalTools = config('tools.tools', []);
+        $toolCategories = collect($internalTools)
+            ->pluck('category')
+            ->merge($tools->pluck('category'))
+            ->filter()
+            ->unique()
+            ->sort()
+            ->values();
 
-        return view('tools', compact('settings', 'tools', 'internalTools'));
+        return view('tools', compact('settings', 'tools', 'internalTools', 'toolCategories'));
     }
 
     public function portfolioDetail(Portfolio $portfolio)
