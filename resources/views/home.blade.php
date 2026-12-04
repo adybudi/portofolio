@@ -250,9 +250,14 @@
                                                 <span class="text-xs text-subtext font-medium">Hubungi untuk harga</span>
                                             @endif
                                         </div>
-                                        <a href="{{ route('contact.index') }}" class="px-3 py-1.5 bg-[#0096c7] hover:bg-[#0077b6] text-white text-[10px] font-bold uppercase tracking-wider transition-all shrink-0">
-                                            Hubungi
-                                        </a>
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            <a href="{{ route('services.show', $service) }}" class="px-2.5 py-1.5 border border-slate-300 text-heading text-[9px] font-bold uppercase tracking-wider transition-all hover:border-[#0096c7] hover:text-[#0096c7] dark:border-slate-700">
+                                                Detail
+                                            </a>
+                                            <a href="{{ route('contact.index') }}" class="px-3 py-1.5 bg-[#0096c7] hover:bg-[#0077b6] text-white text-[10px] font-bold uppercase tracking-wider transition-all">
+                                                Hubungi
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

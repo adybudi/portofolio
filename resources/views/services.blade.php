@@ -98,8 +98,9 @@
                                         @endif
                                     </div>
                                     <div class="flex items-center gap-2 shrink-0">
-                                        <a href="{{ route('services.show', $service) }}" class="px-3 py-2 border border-slate-300 dark:border-slate-700 text-heading text-[10px] font-extrabold uppercase tracking-wider hover:border-[#0096c7] hover:text-[#0096c7] transition-all">
-                                            Detail
+                                        <a href="{{ route('services.show', $service) }}" class="inline-flex items-center gap-1 px-3 py-2 border border-slate-300 dark:border-slate-700 text-heading text-[10px] font-extrabold uppercase tracking-wider hover:border-[#0096c7] hover:text-[#0096c7] transition-all">
+                                            Lihat Detail
+                                            <span aria-hidden="true">→</span>
                                         </a>
                                         <a href="{{ route('contact.index') }}" class="px-4 py-2 bg-[#0096c7] hover:bg-[#0077b6] text-white text-[11px] font-extrabold uppercase tracking-wider transition-all">
                                             Pesan

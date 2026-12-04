@@ -39,11 +39,13 @@ class ServiceTest extends TestCase
         $response->assertSee('Jasa Pembuatan Web Laravel');
         $response->assertSee('Fitur Responsif');
         $response->assertSee('MULAI DARI');
+        $response->assertSee(route('services.show', Service::where('slug', 'jasa-pembuatan-web-laravel')->first()), false);
 
         $homeResponse = $this->get(route('home'));
         $homeResponse->assertStatus(200);
         $homeResponse->assertSee('Jasa Pembuatan Web Laravel');
         $homeResponse->assertSee('MULAI DARI');
+        $homeResponse->assertSee(route('services.show', Service::where('slug', 'jasa-pembuatan-web-laravel')->first()), false);
     }
 
     public function test_admin_can_crud_service_items(): void
